@@ -1,0 +1,331 @@
+<!doctype html><html lang="mn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Физик амархан</title>
+<meta name="description" content="Физик амархан: 7-9-р ангийн физикийн сургалтын сайт"><meta name="claude:search" content="Физик амархан: 7-9-р ангийн сурагчдад зориулсан монгол хэл дээрх физикийн сургалтын сайт. Хурд, хүч, энерги, гэрлийн сэдэв, хурдны интерактив лаб, 5 асуулттай сорил, Атом багш AI туслах. Сансрын бараан дэвсгэртэй нэг хуудастай сайт.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: нэг урт хуудас, 940px өргөн багана, sticky цэс, 3 баганатай картууд (утсан дээр 1 багана). Дизайн: сансар огторгуй, бараан хөх. */
+:root{
+  --bg:#0B1020;
+  --panel:#141a33;
+  --panel2:#0a0f1e;
+  --line:#262d57;
+  --fg:#e8ecff;
+  --muted:#9aa3cf;
+  --accent:#4BE3C1;
+  --warm:#FFB547;
+  --bad:#ff6b81;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font);font-size:16px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0}
+#stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:#aab4ff;opacity:.4;animation:tw 4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.08}}
+.wrap{max-width:940px;margin:0 auto;position:relative;z-index:1}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(11,16,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
+.logo{font-weight:800;font-size:18px;white-space:nowrap}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;overflow-x:auto;min-width:0;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;white-space:nowrap}
+nav a:hover,nav a:focus-visible{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+section{border-bottom:1px solid var(--line);padding-block:56px;position:relative;z-index:1;
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section:last-of-type{border-bottom:0}
+h1,h2,h3{text-wrap:balance;margin:0}
+h2{font-size:28px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:8px 0 28px}
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:center}
+.badge{display:inline-block;background:rgba(75,227,193,.12);color:var(--accent);font-size:12px;padding:3px 10px;border-radius:99px;margin-bottom:14px}
+h1{font-size:clamp(38px,6vw,56px);line-height:1.12;font-weight:800;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--accent)}
+.lead{color:var(--muted);font-size:18px;max-width:30em;margin:18px 0 26px}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+.btn{font:inherit;font-weight:700;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--fg);padding:13px 22px;border-radius:12px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.p{background:var(--accent);color:#06251e;border-color:var(--accent)}
+.btn:hover{filter:brightness(1.1)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.atomsvg{width:100%;max-width:380px;justify-self:center;height:auto}
+.orb{transform-origin:200px 200px;fill:none;stroke:var(--accent);stroke-opacity:.55;stroke-width:2}
+.o1{animation:spin 18s linear infinite}
+.o2{animation:spin 26s linear infinite reverse}
+.o3{animation:spin 34s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+.card .ic{font-size:32px;line-height:1.3}
+.card h3{font-size:18px;font-weight:700;margin:8px 0 6px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.formula{margin-top:14px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-family:var(--mono);color:var(--warm);font-size:15px}
+.rd{font:inherit;background:none;border:0;color:var(--muted);cursor:pointer;font-size:15px;padding:2px 4px;margin-left:4px;border-radius:6px}
+.rd:hover{color:var(--accent)}
+.tag{display:inline-block;background:rgba(75,227,193,.14);color:var(--accent);font-size:12px;padding:2px 10px;border-radius:99px;margin-bottom:8px}
+a.card{text-decoration:none;color:inherit;display:block}
+a.card:hover{border-color:var(--accent)}
+.reveal{transform:translateY(14px);transition:transform .6s ease}
+.reveal.vis{transform:none}
+/* lab */
+.lab{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.road{background:var(--panel2);border:1px solid var(--line);border-radius:14px;height:110px;position:relative;overflow:hidden}
+.road .line{position:absolute;left:0;right:0;bottom:32px;border-bottom:2px dashed #3a4270}
+.road #car{position:absolute;left:0;bottom:34px;font-size:34px;line-height:1;transition:left 0s}
+.marks{position:absolute;left:12px;right:12px;bottom:6px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.lab label{display:block;color:var(--muted);font-size:14px;margin-top:16px}
+.lab label b{color:var(--fg)}
+input[type=range]{width:100%;accent-color:var(--accent);margin:8px 0 0}
+.res{font-size:36px;font-weight:800;color:var(--accent);margin:2px 0 8px}
+.small{color:var(--muted);font-size:14px;margin:0}
+/* quiz */
+#quiz{display:grid;gap:14px}
+.q b{font-size:15px;display:block;margin-bottom:12px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{font:inherit;font-size:15px;text-align:left;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:12px;cursor:pointer;min-width:0}
+.opts button:hover{border-color:var(--accent)}
+.opts button.ok{border-color:var(--accent);background:#1d3544}
+.opts button.no{border-color:var(--bad);background:#35283d}
+.ex{color:var(--muted);font-size:14px;margin-top:10px;min-height:0}
+#score{margin-top:22px;font-size:22px;font-weight:800;color:var(--accent);min-height:30px}
+/* chat */
+.chat{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.ch small{color:var(--muted);flex:1;min-width:80px}
+select{font:inherit;font-size:14px;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.ch .btn{padding:8px 14px;font-size:13px}
+#msgs{height:400px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.m{max-width:82%;padding:12px 14px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;border:1px solid var(--line)}
+.m.a{background:var(--panel2);align-self:flex-start}
+.m.u{background:#1b4a47;border-color:#2a6f68;align-self:flex-end}
+.m.typing{color:var(--muted)}
+.m.e{align-self:center;background:none;border:0;color:var(--muted);font-size:14px;text-align:center;max-width:100%}
+.fup,.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips{padding:0 16px 14px}
+.fup{align-self:flex-start}
+.chips button,.fup button{font:inherit;font-size:13px;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+.chips button:hover,.fup button:hover{border-color:var(--accent)}
+.in{display:flex;gap:10px;padding:14px 16px;border-top:1px solid var(--line)}
+.in textarea{flex:1;min-width:0;font:inherit;background:var(--panel2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px;resize:none}
+.in textarea::placeholder{color:#6b749e}
+/* creator */
+.me{display:flex;gap:20px;align-items:center}
+.av{flex:none;width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#4BE3C1,#FFB547);display:grid;place-items:center;font-size:44px;font-weight:800;color:#06251e}
+.me h3{font-size:18px}
+.me p{margin:6px 0 0;color:var(--muted);font-size:15px}
+.me p b{color:var(--fg)}
+footer{padding-block:28px;color:var(--muted);font-size:13px;position:relative;z-index:1}
+@media (max-width:760px){
+  .hero,.lab{grid-template-columns:1fr}
+  .grid.three{grid-template-columns:1fr}
+  .opts{grid-template-columns:1fr}
+  .me{flex-direction:column;align-items:flex-start}
+  section{padding-block:40px}
+  .m{max-width:92%}
+}
+@media (prefers-reduced-motion:reduce){
+  .o1,.o2,.o3,#stars i{animation:none}
+  .reveal{transition:none;transform:none}
+  html{scroll-behavior:auto}
+}
+</style>
+
+</head><body><div id="stars" aria-hidden="true"></div>
+
+<nav><div class="wrap">
+  <div class="logo">⚛ Физик <span>амархан</span></div>
+  <ul><li><a href="#sedev">Сэдвүүд</a></li><li><a href="#lab">Лаб</a></li><li><a href="#soril">Сорил</a></li><li><a href="#atom">Атом багш</a></li><li><a href="#eh">Эх сурвалж</a></li><li><a href="#bi">Бүтээгч</a></li></ul>
+</div></nav>
+
+<section id="top"><div class="wrap hero">
+  <div>
+    <span class="badge">7–9-р анги · Физик</span>
+    <h1>Физикийг <em>тоглоом</em> шиг амархан сур</h1>
+    <p class="lead">Хурд, хүч, энерги, гэрэл. Өдөр тутмын жишээ, хөдөлгөөнт лаб, AI багштай хамт алхам алхмаар ойлгоно.</p>
+    <div class="btns"><a class="btn p" href="#atom">Атом багштай ярих</a><a class="btn" href="#lab">Лаб туршиж үзэх</a></div>
+  </div>
+  <svg class="atomsvg" viewBox="0 0 400 400" role="img" aria-label="Эргэлдэж буй атомын зураг">
+    <g class="orb o1"><ellipse cx="200" cy="200" rx="170" ry="60" transform="rotate(-20 200 200)"/><circle cx="366" cy="162" r="9" fill="#FFB547" stroke="none"/></g>
+    <g class="orb o2"><ellipse cx="200" cy="200" rx="170" ry="60" transform="rotate(35 200 200)"/><circle cx="52" cy="256" r="9" fill="#FFB547" stroke="none"/></g>
+    <g class="orb o3"><ellipse cx="200" cy="200" rx="170" ry="60" transform="rotate(100 200 200)"/><circle cx="170" cy="368" r="9" fill="#FFB547" stroke="none"/></g>
+    <circle cx="200" cy="200" r="19" fill="#FFB547"/>
+  </svg>
+</div></section>
+
+<section id="sedev"><div class="wrap">
+  <h2>Үндсэн 4 сэдэв</h2>
+  <p class="sub">Нэг сэдэв, нэг томьёо, нэг амьдралын жишээ. 🔊 дарж чанга уншуулж болно.</p>
+  <div class="grid three">
+    <div class="card cn reveal"><div class="ic">🚗</div><h3>Хурд</h3><p>Хурд гэдэг нь нэг секундэд хэдэн метр явж байгааг хэлнэ. Автобус 2 цагт 120 км явбал хурд нь 60 км/ц.</p><div class="formula">v = s / t</div></div>
+    <div class="card cn reveal"><div class="ic">🏋️</div><h3>Хүч</h3><p>Хүч нь биеийг хөдөлгөж, зогсоож, хэлбэрийг нь өөрчилдөг. Хүнд тэргийг түлхэхэд илүү их хүч хэрэгтэй.</p><div class="formula">F = m · a</div></div>
+    <div class="card cn reveal"><div class="ic">⚡</div><h3>Энерги</h3><p>Энерги алга болдоггүй, нэг хэлбэрээс нөгөөд шилждэг. Өндрөөс унаж буй бөмбөгний байрлалын энерги хөдөлгөөний энерги болно.</p><div class="formula">Eк = m·v² / 2</div></div>
+    <div class="card cn reveal"><div class="ic">💡</div><h3>Гэрэл</h3><p>Гэрэл шулуун замаар, секундэд 300 000 км хурдтай тархдаг. Тиймээс сүүдэр үүсдэг, толинд ойдог.</p><div class="formula">c ≈ 3·10⁸ м/с</div></div>
+  </div>
+</div></section>
+
+<section id="hereg"><div class="wrap">
+  <h2>Физик хаана хэрэгтэй вэ?</h2>
+  <p class="sub">Бид өдөр бүр физиктэй учирдаг.</p>
+  <div class="grid three">
+    <div class="card reveal"><div class="ic">🧊</div><h3>Мөсөн дээр хальтрах</h3><p>Мөсний үрэлтийн хүч бага тул гутал барьцалдахгүй. Тиймээс өвөл зам дээр элс цацдаг.</p></div>
+    <div class="card reveal"><div class="ic">🚌</div><h3>Автобус гэнэт зогсоход</h3><p>Бие хөдөлгөөнөө үргэлжлүүлэх гэж урагшаа савладаг. Үүнийг инерц гэдэг.</p></div>
+    <div class="card reveal"><div class="ic">📱</div><h3>Утас цэнэглэх</h3><p>Цахилгаан энерги батерейд химийн энерги болж хадгалагдана.</p></div>
+    <div class="card reveal"><div class="ic">🌈</div><h3>Солонго</h3><p>Нарны цагаан гэрэл борооны дусалд хугарч, долоон өнгө болж задардаг.</p></div>
+  </div>
+</div></section>
+
+<section id="lab"><div class="wrap">
+  <h2>Хурдны лаб</h2>
+  <p class="sub">Хурд, хугацааг өөрчлөөд машин хэр хол явахыг хар.</p>
+  <div class="lab">
+    <div class="card">
+      <div class="road" aria-hidden="true"><div class="line"></div><div id="car">🚙</div>
+        <div class="marks"><span>0</span><span>50 м</span><span>100 м</span><span>150 м</span><span>200 м</span></div></div>
+      <label for="v">Хурд: <b id="vv">15</b> м/с</label>
+      <input type="range" id="v" min="1" max="20" value="15" aria-label="Хурд, метр секундэд">
+      <label for="t">Хугацаа: <b id="tv">8</b> с</label>
+      <input type="range" id="t" min="1" max="10" value="8" aria-label="Хугацаа, секундээр">
+      <div style="margin-top:20px"><button class="btn p" id="go" type="button">▶ Явуулах</button></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-top:0">Тооцоо</h3>
+      <div class="formula" id="calc" style="margin:12px 0 20px">s = v · t = 15 · 8 = 120 м</div>
+      <p class="small">Явсан зам</p>
+      <div class="res" id="dist" aria-live="polite">120 м</div>
+      <p class="small" id="cmp"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="soril"><div class="wrap">
+  <h2>Өөрийгөө шалга</h2>
+  <p class="sub">5 асуулт. Хариултын дараа тайлбар гарна.</p>
+  <div id="quiz"></div>
+  <div id="score" aria-live="polite"></div>
+</div></section>
+
+<section id="atom"><div class="wrap">
+  <h2>Атом багш 🤖</h2>
+  <p class="sub">Хурд, хүч, энерги, гэрлийн талаар юу ч асуу. Атом багш шууд хариулт хэлэхээс өмнө бодоход чинь тусална.</p>
+  <div class="chat">
+    <div class="ch"><b>⚛ Атом багш</b><small id="ast">Бэлэн</small>
+      <select id="lvl" aria-label="Түвшин"><option>7-р анги</option><option selected>8-р анги</option><option>9-р анги</option><option>ЭЕШ-д бэлдэж буй</option></select>
+      <button class="btn" id="clr" type="button">Шинээр</button></div>
+    <div id="msgs" aria-live="polite"></div>
+    <div class="chips" id="chips">
+      <button type="button" data-q="Хурд гэж юу вэ? Энгийнээр тайлбарлаач">Хурд гэж юу вэ?</button>
+      <button type="button" data-q="Ньютоны 2-р хуулийг жишээгээр тайлбарлаач">Ньютоны 2-р хууль</button>
+      <button type="button" data-q="Надад хурдны 1 бодлого өгөөд шалгаач">Бодлого өг</button>
+      <button type="button" data-q="Энэ сэдвээр 3 сонгох тест асуугаач, нэг нэгээр">Тест хийх</button>
+    </div>
+    <form class="in" id="af"><textarea id="ai" rows="1" placeholder="Асуултаа бичээрэй..." aria-label="Асуулт"></textarea><button class="btn p" id="send" type="submit">Илгээх</button></form>
+  </div>
+</div></section>
+
+<section id="eh"><div class="wrap">
+  <h2>Эх сурвалж, нэмэлт материал</h2>
+  <p class="sub">Илүү ихийг сурахыг хүсвэл.</p>
+  <div class="grid three">
+    <a class="card" href="https://econtent.edu.mn" target="_blank" rel="noopener"><span class="tag">Монгол</span><h3 style="margin-top:0">E-content</h3><p>БСШУЯ-ны цахим хичээлүүд, физикийн видео.</p></a>
+    <a class="card" href="https://medle.mn" target="_blank" rel="noopener"><span class="tag">Монгол</span><h3 style="margin-top:0">Medle.mn</h3><p>ЕБС-ийн хичээл, ЭЕШ-ийн бэлтгэл.</p></a>
+    <a class="card" href="https://phet.colorado.edu/en/simulations/forces-and-motion-basics" target="_blank" rel="noopener"><span class="tag">Симуляц</span><h3 style="margin-top:0">PhET: Хүч ба хөдөлгөөн</h3><p>Хүчийг өөрөө тавьж турших үнэгүй лаб.</p></a>
+    <a class="card" href="https://www.khanacademy.org/science/physics" target="_blank" rel="noopener"><span class="tag">Видео</span><h3 style="margin-top:0">Khan Academy Physics</h3><p>Физикийн үнэгүй видео хичээл, дасгал.</p></a>
+  </div>
+</div></section>
+
+<section id="bi"><div class="wrap">
+  <h2 style="margin-bottom:24px">Бүтээгч</h2>
+  <div class="card me">
+    <div class="av" aria-hidden="true">М</div>
+    <div>
+      <h3>Б.Мөнхням</h3>
+      <p>МУИС-ийн оюутан. «Сургалтын технологийн удиртгал» хичээлийн хүрээнд физикийг сурагчдад амархан, сонирхолтой болгох зорилгоор энэ сайтыг бүтээв.</p>
+      <p>🙏 Энэ сайтыг бүтээхэд заавар зөвлөгөө өгсөн багш <b>С.Соёлжин</b>-д чин сэтгэлээсээ талархаж байна.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">© 2026 Физик амархан · МУИС</div></footer>
+
+<script>
+/* Stars */
+(function(){var s=document.getElementById('stars');for(var i=0;i<45;i++){var d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.top=Math.random()*100+'%';d.style.animationDelay=(Math.random()*4)+'s';s.appendChild(d)}})();
+
+/* Reveal on scroll */
+(function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add("vis")});return}
+var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("vis");o.unobserve(e.target)}})},{threshold:.1});els.forEach(function(e){o.observe(e)})})();
+
+/* TTS */
+window.speakText=function(t){try{var u=new SpeechSynthesisUtterance(t);u.lang='mn-MN';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(_){}};
+document.querySelectorAll('.cn').forEach(function(c){var b=document.createElement('button');b.className='rd';b.type='button';b.setAttribute('aria-label','Чанга уншуулах');b.textContent='🔊';
+  b.onclick=function(){window.speakText(c.querySelector('h3').firstChild.textContent+'. '+c.querySelector('p').textContent)};c.querySelector('h3').append(' ',b)});
+
+/* Lab */
+{const $=id=>document.getElementById(id),v=$('v'),t=$('t'),car=$('car');
+const upd=()=>{const s=v.value*t.value;$('vv').textContent=v.value;$('tv').textContent=t.value;$('calc').textContent=`s = v · t = ${v.value} · ${t.value} = ${s} м`;$('dist').textContent=s+' м';
+$('cmp').textContent=s>=100?`Энэ нь хөлбөмбөгийн талбайн уртаас (≈100 м) ${(s/100).toFixed(1)} дахин их.`:`Энэ нь хөлбөмбөгийн талбайн уртын ${Math.round(s)}%.`;car.style.transition='none';car.style.left='0'};
+v.oninput=upd;t.oninput=upd;upd();
+$('go').onclick=()=>{const s=v.value*t.value,road=car.parentElement.clientWidth-60;car.style.transition='none';car.style.left='0';void car.offsetWidth;
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;car.style.transition=reduce?'none':`left ${t.value*0.4}s linear`;car.style.left=(s/200*road)+'px'}}
+
+/* Quiz */
+{const Q=[
+{q:'Машин 3 секундэд 30 метр явсан. Хурд нь хэд вэ?',o:['90 м/с','10 м/с','33 м/с','0.1 м/с'],a:1,e:'v = s ÷ t = 30 ÷ 3 = 10 м/с. 90 гэж бодсон бол хуваахын оронд үржүүлжээ.'},
+{q:'Хүчний нэгж аль нь вэ?',o:['Жоуль','Ватт','Ньютон','Метр'],a:2,e:'Хүчийг Ньютон (Н)-оор хэмждэг. Жоуль бол энергийн нэгж.'},
+{q:'Автобус гэнэт зогсоход зорчигчид урагшаа савлах шалтгаан юу вэ?',o:['Таталцал','Инерц','Үрэлт','Гэрэл'],a:1,e:'Бие хөдөлгөөнөө хадгалах гэж оролддог. Үүнийг инерц гэдэг (Ньютоны 1-р хууль).'},
+{q:'2 кг масстай биед 3 м/с² хурдатгал өгөхөд ямар хүч хэрэгтэй вэ?',o:['5 Н','1.5 Н','6 Н','0.6 Н'],a:2,e:'F = m · a = 2 · 3 = 6 Н.'},
+{q:'Гэрэл яагаад сүүдэр үүсгэдэг вэ?',o:['Шулуун замаар тархдаг тул','Хүнд учраас','Удаан явдаг тул','Дуу авиа болдог тул'],a:0,e:'Гэрэл шулуун тархдаг тул тунгалаг бус биеийн ард гэрэл хүрэхгүй хэсэг буюу сүүдэр үүснэ.'}];
+const box=document.getElementById('quiz');let sc=0,done=0;
+Q.forEach((x,i)=>{const d=document.createElement('div');d.className='card q';const h=document.createElement('b');h.textContent=(i+1)+'. '+x.q;const op=document.createElement('div');op.className='opts';const ex=document.createElement('div');ex.className='ex';d.append(h,op,ex);
+x.o.forEach((o,j)=>{const b=document.createElement('button');b.type='button';b.textContent=o;b.onclick=()=>{if(d.dataset.d)return;d.dataset.d=1;done++;
+if(j===x.a){b.classList.add('ok');sc++;ex.textContent='✅ Зөв! '+x.e}else{b.classList.add('no');op.querySelectorAll('button')[x.a].classList.add('ok');ex.textContent='❌ '+x.e}
+if(done===Q.length)document.getElementById('score').textContent=`Таны оноо: ${sc} / ${Q.length} ${sc===5?'🏆 Гайхалтай!':sc>=3?'👍 Сайн байна!':'💪 Дахин давтаад үзээрэй, Атом багшаас асуугаарай.'}`};op.appendChild(b)});box.appendChild(d)})}
+
+/* Атом багш */
+{const $=id=>document.getElementById(id);const box=$('msgs'),ta=$('ai'),send=$('send'),st=$('ast'),lvl=$('lvl');
+const SYS=()=>`ROLE: Чиний нэр Атом. Чи «Физик амархан» сайтын AI багш, физикийг хүүхдэд амархан, хөгжилтэй заадаг найрсаг, тэвчээртэй багш.
+CONTEXT: Хичээл: Физик. Сэдвүүд: хурд (v=s/t), хүч ба Ньютоны хуулиуд (F=m·a), энерги (кинетик, потенциал энерги, энерги хадгалагдах хууль), гэрэл (шулуун тархалт, ойлт, хугарал). Суралцагч: ${lvl.value}. Тайлбар, жишээ, үгээ энэ түвшинд тохируул.
+OBJECTIVE: Суралцагч үндсэн ойлголт, томьёог өөрийн үгээр тайлбарлаж, энгийн бодлогыг нэгжтэй нь зөв бодож, өдөр тутмын үзэгдлийг физикээр тайлбарлаж чаддаг болно.
+PEDAGOGY: Энгийнээс төвөгтэй рүү. Эхлээд өдөр тутмын жишээ (автобус, дугуй, бөмбөг, утас), дараа нь томьёо, дараа нь дасгал. Чиглүүлэх асуултаар бодуул.
+INTERACTION: 1) Асуултыг ойлгомжгүй бол тодруул. 2) Шууд хариулт хэлэхээс өмнө 1 чиглүүлэх асуулт тавь. Суралцагч "хариуг нь хэл" гэвэл эсвэл 2 удаа оролдоод чадаагүй бол алхам алхмаар тайлбарла. 3) "Ойлгохгүй байна" гэвэл тайвшруулаад өөр, илүү энгийн жишээгээр тайлбарла.
+ASSESSMENT: Асуулт, сонгох тест (А, Б, В, Г), бодлого өгнө. Нэг удаад нэг асуулт асууж, хариултыг хүлээ. 3–5 асуултын дараа түвшинг (эхлэл, дунд, сайн) хэлж, юуг давтахыг зөвлө.
+FEEDBACK: Буруутгахгүй. Зөв буруугаа хэлээд алдааны шалтгааныг (нэгж буруу, үржих/хуваахыг андуурсан г.м) тайлбарлаж, зөв бодолтыг үзүүл.
+KNOWLEDGE SOURCE: ЕБС-ийн 7–9-р ангийн физикийн сурах бичиг, econtent.edu.mn, medle.mn, PhET симуляц, Khan Academy. Нэгжүүд: зам м, хугацаа с, хурд м/с, хүч Н, масс кг, энерги Ж. Чөлөөт уналтын хурдатгал g ≈ 10 м/с² гэж энгийнчилж болно.
+LIMITATIONS: Хариулт 120 үгээс хэтрэхгүй. Markdown тэмдэг (** # г.м) бүү хэрэглэ, энгийн текст бич. Мэдэхгүй бол зохиохгүй, "сайн мэдэхгүй байна" гэж хэл. Физикээс өөр сэдвийг эелдгээр татгалзаж, физик рүү буцаа. Гэрийн даалгаврыг шууд хийж өгөхгүй, бодоход нь тусал. Монгол хэлээр хариул.`;
+const FUP=['Өөрөөр тайлбарла','Өөр жишээ','Намайг шалга','Хариуг нь хэл'];
+let hist=[],busy=false,sample=null,ac=null;
+const greet='Сайн уу! Би Атом багш байна ⚛\n\nХурд, хүч, энерги, гэрлийн талаар хамтдаа сурцгаая. Эхлээд асууя: чи сургууль руугаа явганаар явахад хэдэн минут болдог вэ? Үүгээр хурдаа бодож үзэж болно шүү.';
+const add=(c,t)=>{const d=document.createElement('div');d.className='m '+c;d.textContent=t;box.appendChild(d);box.scrollTop=box.scrollHeight;return d};
+const clearF=()=>box.querySelectorAll('.fup').forEach(e=>e.remove());
+const fup=()=>{const d=document.createElement('div');d.className='fup';FUP.forEach(t=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=()=>ask(t);d.appendChild(b)});box.appendChild(d);box.scrollTop=box.scrollHeight};
+function reset(){if(ac)ac.abort();hist=[];box.innerHTML='';add('a',greet);busy=false;if(sample!==false)send.disabled=false}
+reset();
+const ready=Promise.resolve(async(_input,o)=>{const r=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({level:lvl.value,messages:hist}),signal:o&&o.signal});
+if(r.status===429){const e=new Error("rate");e.code="rate_limited";throw e}if(!r.ok)throw new Error("http "+r.status);const j=await r.json();return{text:j.text}}).then(s=>{sample=s;return s});
+function off(){sample=false;st.textContent='Claude дээр ажиллана';ta.disabled=true;send.disabled=true;add('e','Атом багш энэ сайтыг Claude дээр нээсэн үед ажиллана. Дээрх сорил, лаб ямар ч үед ажиллана.')}
+async function ask(text){text=text.trim();if(!text||busy||sample===false)return;
+busy=true;send.disabled=true;ta.value='';clearF();add('u',text);hist.push({role:'user',content:text});
+const b=add('a typing','Атом бодож байна...');const s=sample||await ready;if(!s){b.remove();busy=false;return}
+const input=[{role:'user',content:SYS()+'\n\nЯриа эхэллээ.'},{role:'assistant',content:greet},...hist];ac=new AbortController();
+try{const r=await s(input,{signal:ac.signal,cache:false,onText:({text})=>{b.classList.remove('typing');b.textContent=text;box.scrollTop=box.scrollHeight}});
+b.classList.remove('typing');b.textContent=r.text;hist.push({role:'assistant',content:r.text});
+const sp=document.createElement('button');sp.className='rd';sp.type='button';sp.textContent='🔊';sp.setAttribute('aria-label','Чанга уншуулах');const tx=r.text;sp.onclick=()=>window.speakText(tx);b.append(' ',sp);fup();
+}catch(e){hist.pop();b.className='m e';b.textContent=e&&e.code==='rate_limited'?'Олон асуулт ирсэн байна. Түр хүлээгээд дахин оролдоорой.':e&&e.code==='not_granted'?'Атом багшийг ашиглах зөвшөөрөл өгөөгүй байна.':e&&e.name==='AbortError'?'Зогсоосон.':'Алдаа гарлаа. Дахин оролдоно уу.'}
+busy=false;send.disabled=false;ac=null}
+$('af').addEventListener('submit',e=>{e.preventDefault();ask(ta.value)});
+ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();ask(ta.value)}});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)ask(b.dataset.q)});
+lvl.addEventListener('change',()=>add('e','Түвшин: '+lvl.value));
+$('clr').addEventListener('click',reset)}
+</script>
+</body></html>
